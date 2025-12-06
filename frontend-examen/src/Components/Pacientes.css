@@ -1,0 +1,288 @@
+/* Autor: Dilan Salazar
+Fecha: 2025-06-12
+Descripción: Estilos CSS para la gestión de pacientes con funcionalidad Responsiva.
+*/
+:root {
+  /* -- Variables Base (Modo Claro) -- */
+  --primary: #2c3e50;
+  --accent: #3498db;
+  --success: #27ae60;
+  --danger: #e74c3c;
+  
+  --bg: #f4f7f6;           
+  --card-bg: #ffffff;     
+  --text: #333333;        
+  --text-secondary: #666;  
+  --border-color: #dddddd; 
+  --radius: 10px;
+}
+
+/* -- Variables Modo Oscuro -- */
+[data-theme="dark"] {
+  --primary: #ecf0f1;      
+  --accent: #5dade2;      
+  --bg: #121212;           
+  --card-bg: #1e1e1e;      
+  --text: #e0e0e0;         
+  --text-secondary: #b0b0b0;
+  --border-color: #333333; 
+}
+
+body {
+  background-color: var(--bg);
+  font-family: 'Segoe UI', sans-serif;
+  color: var(--text);
+  margin: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+}
+
+.btn-theme {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: 2px solid var(--text);
+  color: var(--text);
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.btn-theme:hover {
+  background: var(--text);
+  color: var(--bg);
+  transform: scale(1.05); /* Efecto hover específico para el tema */
+}
+
+/* =========================================
+   LAYOUT GENERAL 
+   ========================================= */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-top: 10px;
+}
+
+.header h2 { color: var(--primary); margin-bottom: 5px; }
+.header p { margin: 0; color: var(--text-secondary); }
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 350px 1fr; 
+  gap: 25px;
+  align-items: start;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: background-color 0.3s ease;
+}
+
+.card h3 {
+    margin-top: 0;
+  border-bottom: 2px solid var(--border-color); 
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  color: var(--primary);
+}
+
+/* =========================================
+   FORMULARIO E INPUTS
+   ========================================= */
+.form-group { margin-bottom: 15px; }
+
+.form-input, .search-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color); 
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 16px;
+  background-color: var(--card-bg); 
+  color: var(--text);
+  transition: border-color 0.3s;
+}
+
+.form-input:focus, .search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+textarea.form-input { resize: vertical; min-height: 80px; }
+
+/* =========================================
+   BOTONES
+   ========================================= */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  filter: brightness(1.15);
+}
+
+button:active { transform: scale(0.95); }
+
+.btn-submit { width: 100%; padding: 12px; background: var(--success); color: white; }
+.btn-cancel { width: 100%; padding: 10px; background: #95a5a6; color: white; margin-top: 10px; }
+
+.btn-edit {
+  padding: 6px 12px;
+  color: white;
+  background: var(--accent);
+  margin-right: 5px;
+}
+
+/* =========================================
+   BARRA DE BÚSQUEDA
+   ========================================= */
+.search-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1; 
+  max-width: 200px;
+}
+
+.search-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-search { padding: 10px 20px; background: var(--accent); color: white; }
+.btn-reset { padding: 10px 20px; background: var(--success); color: white; }
+
+/* =========================================
+    TABLA
+   ========================================= */
+.table-container {
+  overflow-x: auto; 
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.modern-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px; 
+}
+
+.modern-table th, .modern-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color); 
+}
+
+.modern-table th { 
+  background: var(--bg);
+  color: var(--primary); 
+}
+
+/* =========================================
+   VALIDACIONES Y MENSAJES DE ERROR
+   ========================================= */
+.error-msg {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: 5px;
+  display: block;
+  font-weight: 600;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.input-error {
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 1px rgba(231, 76, 60, 0.2);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   MEDIA QUERIES (RESPONSIVE) 
+   ========================================= */
+
+/* Pantallas menores a 968px */
+@media (max-width: 968px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-input {
+    max-width: 100%; 
+  }
+}
+
+/*Pantallas menores a 600px */
+@media (max-width: 600px) {
+  .container { padding: 10px; }
+  
+  .header h2 { font-size: 1.5rem; }
+
+  .btn-theme {
+    position: relative;
+    top: 0; right: 0;
+    width: 100%;
+    margin-bottom: 15px;
+    text-align: center;
+    border-color: var(--border-color);
+  }
+
+.search-container {
+    flex-direction: column; 
+    align-items: stretch;
+}
+
+  .search-input {
+    max-width: 100%;
+  }
+
+  .search-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .btn-search, .btn-reset {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Pantallas menores a 400px */
+@media (max-width: 400px) {
+  .search-actions {
+    grid-template-columns: 1fr; 
+  }
+
+  .btn-edit {
+    display: block;
+    width: 100%;
+    margin-bottom: 5px;
+    text-align: center;
+  }
+}
